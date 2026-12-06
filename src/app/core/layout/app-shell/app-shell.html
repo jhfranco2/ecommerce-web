@@ -1,0 +1,55 @@
+<mat-toolbar class="shell-toolbar">
+  @if (isMobile()) {
+    <button mat-button type="button" (click)="toggleMobileMenu()"
+      [attr.aria-expanded]="drawerOpened()" aria-controls="main-navigation">
+      Menú
+    </button>
+  }
+  <a class="brand" [routerLink]="isAdmin() ? '/admin' : '/catalog'" (click)="closeMobileMenu()">
+    Ecommerce
+  </a>
+  @if (!isMobile() && !isAdmin()) {
+    <nav class="desktop-navigation" aria-label="Navegación de compras">
+      @for (item of navigation().shop; track item.path) {
+        <a mat-button [routerLink]="item.path" routerLinkActive="active-link"
+          [routerLinkActiveOptions]="{ exact: item.exact ?? false }"
+          ariaCurrentWhenActive="page">{{ item.label }}</a>
+      }
+    </nav>
+  }
+  <span class="toolbar-spacer"></span>
+  @if (user(); as currentUser) {
+    <span class="user-name" [attr.title]="currentUser.email">{{ currentUser.name }}</span>
+  }
+  <button mat-button type="button" (click)="logout()">Cerrar sesión</button>
+</mat-toolbar>
+
+<mat-sidenav-container class="shell-container">
+  <mat-sidenav id="main-navigation" class="shell-menu"
+    [mode]="isMobile() ? 'over' : 'side'"
+    [opened]="drawerOpened()"
+    [disableClose]="!isMobile()"
+    (openedChange)="onDrawerOpenedChange($event)">
+    <mat-nav-list aria-label="Navegación principal">
+      @if (isAdmin()) {
+        <h2 class="menu-heading">Administración</h2>
+        @for (item of navigation().admin; track item.path) {
+          <a mat-list-item [routerLink]="item.path" routerLinkActive="active-link"
+            [routerLinkActiveOptions]="{ exact: item.exact ?? false }"
+            ariaCurrentWhenActive="page" (click)="closeMobileMenu()">{{ item.label }}</a>
+        }
+      }
+      <h2 class="menu-heading">Compras</h2>
+      @for (item of navigation().shop; track item.path) {
+        <a mat-list-item [routerLink]="item.path" routerLinkActive="active-link"
+          [routerLinkActiveOptions]="{ exact: item.exact ?? false }"
+          ariaCurrentWhenActive="page" (click)="closeMobileMenu()">{{ item.label }}</a>
+      }
+    </mat-nav-list>
+  </mat-sidenav>
+  <mat-sidenav-content>
+    <main class="shell-content">
+      <router-outlet />
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>
