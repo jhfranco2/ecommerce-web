@@ -1,0 +1,23 @@
+<main class="session-home">
+
+  @if (user(); as currentUser) {
+
+    <h1>Bienvenido, {{ currentUser.name }}</h1>
+
+    <p>Correo: {{ currentUser.email }}</p>
+
+    <p>Rol: {{ currentUser.roleName }}</p>
+
+    @if (isAdmin()) {
+      <h2>Panel administrativo</h2>
+    } @else {
+      <h2>Catálogo de productos</h2>
+    }
+
+  }
+
+  <button mat-flat-button (click)="logout()">
+    Cerrar sesión
+  </button>
+
+</main>
