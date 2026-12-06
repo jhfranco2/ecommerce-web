@@ -1,0 +1,111 @@
+<form
+  class="filters-form"
+  [formGroup]="form"
+  (ngSubmit)="applyFilters()">
+
+  <div class="filters-grid">
+
+    <mat-form-field appearance="outline">
+      <mat-label>SKU</mat-label>
+
+      <input
+        matInput
+        formControlName="sku"
+        placeholder="TEC-001">
+
+      @if (form.controls.sku.hasError('maxlength')) {
+        <mat-error>
+          Máximo 64 caracteres.
+        </mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Nombre del producto</mat-label>
+
+      <input
+        matInput
+        formControlName="name"
+        placeholder="Teclado">
+
+      @if (form.controls.name.hasError('maxlength')) {
+        <mat-error>
+          Máximo 150 caracteres.
+        </mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Precio mínimo (COP)</mat-label>
+
+      <input
+        matInput
+        type="number"
+        min="0"
+        step="0.01"
+        formControlName="minPrice">
+
+      @if (form.controls.minPrice.invalid) {
+        <mat-error>
+          Ingrese un precio válido de hasta dos decimales.
+        </mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Precio máximo (COP)</mat-label>
+
+      <input
+        matInput
+        type="number"
+        min="0"
+        step="0.01"
+        formControlName="maxPrice">
+
+      @if (form.controls.maxPrice.invalid) {
+        <mat-error>
+          Ingrese un precio válido de hasta dos decimales.
+        </mat-error>
+      }
+    </mat-form-field>
+
+  </div>
+
+  @if (form.hasError('invalidPriceRange') && form.touched) {
+    <p class="filter-error" role="alert">
+      El precio mínimo no puede ser superior al precio máximo.
+    </p>
+  }
+
+  <div class="filter-options">
+
+    <mat-checkbox formControlName="inStock">
+      Solo productos disponibles
+    </mat-checkbox>
+
+    @if (showInactiveFilter()) {
+      <mat-checkbox formControlName="includeInactive">
+        Incluir productos inactivos
+      </mat-checkbox>
+    }
+
+  </div>
+
+  <div class="filter-actions">
+
+    <button
+      mat-stroked-button
+      type="button"
+      (click)="clearFilters()">
+      Limpiar filtros
+    </button>
+
+    <button
+      mat-flat-button
+      type="submit">
+      Buscar
+    </button>
+
+  </div>
+
+</form>
