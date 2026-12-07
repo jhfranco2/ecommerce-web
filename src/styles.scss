@@ -37,3 +37,67 @@ body {
   height: 100%;
 }
 /* You can add global styles to this file, and also import other style files */
+/* ==========================================================
+   Configuración general de la aplicación
+   ========================================================== */
+
+body {
+  margin: 0;
+}
+
+/* ==========================================================
+   Componentes compartidos de autenticación
+   ========================================================== */
+
+/* Contenedor principal de las páginas de autenticación. */
+.auth-page {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background: #f4f6fa;
+}
+
+/* Tarjeta adaptable al tamaño de la pantalla. */
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+/* Distribución vertical de los controles del formulario. */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* Mensajes asociados a operaciones fallidas. */
+.auth-error {
+  color: #b91c1c;
+  background: #fef2f2;
+  border-radius: 6px;
+  padding: 12px;
+  font-size: 14px;
+}
+
+/* Navegación entre las páginas de autenticación. */
+.auth-footer {
+  text-align: center;
+  font-size: 14px;
+}
+
+.auth-footer a {
+  color: #1d4ed8;
+  font-weight: 500;
+}
+
+/* Contenedor temporal del perfil autenticado. */
+.session-home {
+  max-width: 800px;
+  padding: 32px 24px;
+  margin: 0 auto;
+}
