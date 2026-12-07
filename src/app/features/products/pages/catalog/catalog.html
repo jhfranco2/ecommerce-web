@@ -1,0 +1,8 @@
+<div class="row spread"><div><h1>Catálogo</h1><p class="muted">Encuentre productos y consulte sus existencias.</p></div><a mat-flat-button routerLink="/cart">Ver carrito ({{cart.lines().length}})</a></div>
+<app-product-filters (filtersChange)="search($event)" />
+@if(notice()){<p class="success" role="status">{{notice()}}</p>}
+@if (data.loading()) { <p role="status">Cargando…</p> }
+@if (data.error()) { <p class="error" role="alert">{{data.error()}}</p> }
+<div class="cards">
+@for(p of data.items();track p.productId){<article class="product"><small>{{p.sku}}</small><h2>{{p.name}}</h2><p>{{p.description || 'Sin descripción'}}</p><p class="price">{{p.currentPrice | currency:'COP':'symbol-narrow':'1.0-2'}}</p><p>{{p.availableStock}} disponibles</p><div class="row"><a mat-stroked-button [routerLink]="['/catalog',p.productId]">Detalle</a><button mat-flat-button [disabled]="p.availableStock===0" (click)="add(p)">Agregar</button></div></article>} @empty { @if(!data.loading()){<p>No se encontraron productos.</p>} }
+</div><app-page-controls [page]="data.page()" [size]="data.size()" [total]="data.total()" [loading]="data.loading()" (pageChange)="load($event)" />

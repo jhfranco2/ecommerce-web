@@ -1,0 +1,5 @@
+<a mat-stroked-button routerLink="/catalog">Volver al catálogo</a><h1>Detalle del producto</h1>
+@if (action.error()) { <p class="error" role="alert">{{action.error()}}</p> }
+@if (action.success()) { <p class="success" role="status">{{action.success()}}</p> }@if(action.loading()){<p>Cargando…</p>}
+@if(product();as p){<section class="panel"><small>{{p.sku}}</small><h2>{{p.name}}</h2><p>{{p.description || 'Sin descripción'}}</p><p class="price">{{p.currentPrice | currency:'COP':'symbol-narrow':'1.0-2'}}</p><p>{{p.availableStock}} unidades disponibles</p><div class="row"><button mat-flat-button [disabled]="!p.active || p.availableStock===0" (click)="add(p)">Agregar al carrito</button><a mat-stroked-button routerLink="/cart">Ir al carrito</a></div></section>}
+@if(notice()){<p role="status">{{notice()}}</p>}

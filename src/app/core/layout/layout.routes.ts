@@ -1,51 +1,26 @@
-import { Route, Routes } from '@angular/router';
+import { Routes } from '@angular/router';
 import { authGuard } from '../guards/auth.guard';
 import { adminGuard } from '../guards/admin.guard';
 
-/** Crea una ruta provisional que será sustituida por la funcionalidad real. */
-function placeholder(path: string, heading: string, description: string): Route {
-  return {
-    path,
-    title: `${heading} | Ecommerce`,
-    data: { heading, description },
-    loadComponent: () => import('./page-placeholder/page-placeholder').then(m => m.PagePlaceholder)
-  };
-}
-
-/**
- * Rutas del contenedor autenticado.
- * Los grupos sin componente aplican los guards a todas sus rutas hijas,
- * incluso al navegar entre funcionalidades dentro del mismo contenedor.
- */
-export const LAYOUT_ROUTES: Routes = [
-  {
-    path: '',
-    loadComponent: () => import('./app-shell/app-shell').then(m => m.AppShell),
-    children: [
-      {
-        path: 'admin',
-        canActivateChild: [adminGuard],
-        children: [
-          placeholder('', 'Panel administrativo', 'Acceso a las funcionalidades de administración.'),
-          placeholder('products', 'Productos', 'Creación, edición y desactivación de productos.'),
-          placeholder('inventory', 'Inventario', 'Consulta de existencias y movimientos.'),
-          placeholder('users', 'Usuarios', 'Administración de cuentas de usuario.'),
-          placeholder('promotions', 'Promociones', 'Configuración de ventanas de descuento.'),
-          placeholder('orders', 'Pedidos', 'Consulta administrativa de pedidos.'),
-          placeholder('reports', 'Reportes', 'Indicadores de productos y compradores.'),
-          placeholder('audit', 'Auditoría', 'Consulta de eventos registrados por el servidor.')
-        ]
-      },
-      {
-        path: '',
-        canActivateChild: [authGuard],
-        children: [
-          placeholder('catalog', 'Catálogo', 'Consulta y búsqueda de productos.'),
-          placeholder('cart', 'Carrito', 'Selección de productos y cantidades.'),
-          placeholder('orders', 'Mis pedidos', 'Consulta de compras realizadas.'),
-          placeholder('profile', 'Mi perfil', 'Consulta de la información de la cuenta.')
-        ]
-      }
-    ]
-  }
-];
+/** Rutas autenticadas. Las operaciones administrativas mantienen su guard. */
+export const LAYOUT_ROUTES: Routes = [{
+  path:'', loadComponent:()=>import('./app-shell/app-shell').then(m=>m.AppShell), children:[
+    {path:'admin', canActivateChild:[adminGuard], children:[
+      {path:'',pathMatch:'full',title:'Panel administrativo | Ecommerce',loadComponent:()=>import('../../features/reports/pages/dashboard/dashboard').then(m=>m.Dashboard)},
+      {path:'products',title:'Productos | Ecommerce',loadComponent:()=>import('../../features/products/pages/product-management/product-management').then(m=>m.ProductManagement)},
+      {path:'inventory',title:'Inventario | Ecommerce',loadComponent:()=>import('../../features/inventory/pages/inventory-management/inventory-management').then(m=>m.InventoryManagement)},
+      {path:'users',title:'Usuarios | Ecommerce',loadComponent:()=>import('../../features/users/pages/user-management/user-management').then(m=>m.UserManagement)},
+      {path:'promotions',title:'Promociones | Ecommerce',loadComponent:()=>import('../../features/promotions/pages/promotion-management/promotion-management').then(m=>m.PromotionManagement)},
+      {path:'orders',title:'Pedidos | Ecommerce',loadComponent:()=>import('../../features/orders/pages/order-history/order-history').then(m=>m.OrderHistory)},
+      {path:'reports',title:'Reportes | Ecommerce',loadComponent:()=>import('../../features/reports/pages/reports/reports').then(m=>m.Reports)},
+      {path:'audit',title:'Auditoría | Ecommerce',loadComponent:()=>import('../../features/audit/pages/audit/audit').then(m=>m.Audit)}
+    ]},
+    {path:'',canActivateChild:[authGuard],children:[
+      {path:'catalog',title:'Catálogo | Ecommerce',loadComponent:()=>import('../../features/products/pages/catalog/catalog').then(m=>m.Catalog)},
+      {path:'catalog/:productId',title:'Detalle | Ecommerce',loadComponent:()=>import('../../features/products/pages/product-detail/product-detail').then(m=>m.ProductDetail)},
+      {path:'cart',title:'Carrito | Ecommerce',loadComponent:()=>import('../../features/orders/pages/cart/cart').then(m=>m.Cart)},
+      {path:'orders',title:'Pedidos | Ecommerce',loadComponent:()=>import('../../features/orders/pages/order-history/order-history').then(m=>m.OrderHistory)},
+      {path:'profile',title:'Mi perfil | Ecommerce',loadComponent:()=>import('../../features/users/pages/profile/profile').then(m=>m.Profile)}
+    ]}
+  ]
+}];
