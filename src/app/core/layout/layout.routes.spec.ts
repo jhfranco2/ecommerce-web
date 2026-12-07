@@ -1,3 +1,4 @@
+import { ProductService } from '../../features/products/services/product-service';
 import { inject } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { BreakpointObserver } from '@angular/cdk/layout';
@@ -23,6 +24,7 @@ describe('Rutas del layout', () => {
     sessionStorage.clear();
     TestBed.configureTestingModule({ providers: [
       provideRouter(routes),
+      { provide: ProductService, useValue: { list: () => of({items: [], page: 0, size: 20, totalElements: 0}) } },
       { provide: AuthService, useFactory: () => {
         const store = inject(SessionStore);
         return { restoreSession: () => of(store.user()), logout: () => store.clear() };
