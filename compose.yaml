@@ -1,0 +1,25 @@
+# Configuración del contenedor del frontend.
+name: ecommerce-web
+
+services:
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: ecommerce-web:1.0.0
+
+    restart: unless-stopped
+
+    ports:
+      - "127.0.0.1:4200:80"
+
+    networks:
+      - ecommerce-network
+
+# Red compartida con el backend.
+networks:
+  ecommerce-network:
+    external: true
+    name: ecommerce_ecommerce-network
